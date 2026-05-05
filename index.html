@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHNI</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.netflix-logo {
+  font-size: 70px;
+  color: red;
+}
+
+/* PROFILE */
+#profiles {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+.profile-container {
+  display: flex;
+  gap: 30px;
+}
+.profile img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+.profile:hover img {
+  transform: scale(1.1);
+  border: 2px solid white;
+}
+.profile.highlight img {
+  border: 2px solid red;
+}
+
+/* NAVBAR */
+.navbar {
+  display: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 15px 30px;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, black, transparent);
+}
+
+/* MAIN */
+#main { display: none; }
+
+/* HERO */
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 80px 50px 40px;
+  height: 80vh;
+}
+
+/* NETFLIX GRADIENT */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0.6) 50%, transparent 75%),
+    linear-gradient(to top, rgba(0,0,0,0.8), transparent 40%);
+  z-index: 1;
+}
+
+.hero-left {
+  position: relative;
+  z-index: 2;
+  width: 45%;
+}
+.hero-left h1 {
+  font-size: 48px;
+}
+
+/* PLAY BUTTON */
+.play-btn {
+  margin-top: 20px;
+  padding: 10px 18px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* VIDEO */
+.hero-right {
+  width: 55%;
+}
+.hero-right video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* banner look */
+  border-radius: 12px;
+}
+
+/* 🔥 FIX: FULLSCREEN NO CROP */
+video:fullscreen {
+  object-fit: contain !important;
+  background: black;
+}
+video:-webkit-full-screen {
+  object-fit: contain !important;
+  background: black;
+}
+
+/* THUMBNAILS */
+.thumbnails {
+  display: flex;
+  gap: 15px;
+  padding: 20px 40px;
+  overflow-x: auto;
+}
+
+.card {
+  position: relative;
+}
+.card img {
+  width: 170px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.title {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(to top, black, transparent);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.1);
+}
+.card:hover .title {
+  opacity: 1;
+}
+
+/* VIEWER */
+#viewer {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+#viewer img {
+  width: 100%;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .hero {flex-direction:column;height:auto;}
+  .hero-right {height:250px;width:100%;}
+  .hero-left {width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro"><div class="netflix-logo">ASHNI</div></div>
+
+<div id="profiles">
+  <h2>Who’s Watching?</h2>
+  <div class="profile-container">
+    <div class="profile"><img src="1-year.jpg"><p>1 Year</p></div>
+    <div class="profile"><img src="3-year.jpg"><p>3 Years</p></div>
+    <div class="profile"><img src="5-year.jpg"><p>5 Years</p></div>
+    <div class="profile highlight" onclick="openMain()">
+      <img src="7-year.jpg"><p>7 Years ❤️</p>
+    </div>
+  </div>
+</div>
+
+<div class="navbar" id="navbar">
+  <div>ASHNI</div>
+  <img src="7-year.jpg" style="width:35px;border-radius:6px;">
+</div>
+
+<div id="main">
+
+<div class="hero">
+
+  <div class="hero-left">
+    <h1>Happy 7th Years<br>of Togetherness ❤️</h1>
+    <p id="typedText"></p>
+
+    <!-- PLAY BUTTON -->
+    <button class="play-btn" onclick="openVideo()">▶ Play</button>
+  </div>
+
+  <div class="hero-right">
+    <video id="mainVideo" autoplay muted loop playsinline>
+      <source src="video.mp4">
+    </video>
+  </div>
+
+</div>
+
+<div class="thumbnails">
+
+<div class="card" onclick="openImg('photo2.jpg')"><img src="photo2.jpg"><div class="title">Where It All Began</div></div>
+<div class="card" onclick="openImg('photo3.jpg')"><img src="photo3.jpg"><div class="title">Just You & Me</div></div>
+<div class="card" onclick="openImg('photo4.jpg')"><img src="photo4.jpg"><div class="title">Growing Together</div></div>
+<div class="card" onclick="openImg('photo5.jpg')"><img src="photo5.jpg"><div class="title">Our Little World</div></div>
+<div class="card" onclick="openImg('photo6.jpg')"><img src="photo6.jpg"><div class="title">Moments That Matter</div></div>
+<div class="card" onclick="openImg('photo7.jpg')"><img src="photo7.jpg"><div class="title">You & Me Forever</div></div>
+<div class="card" onclick="openImg('photo8.jpg')"><img src="photo8.jpg"><div class="title">My Favorite Place</div></div>
+<div class="card" onclick="openImg('photo9.jpg')"><img src="photo9.jpg"><div class="title">Forever Us</div></div>
+<div class="card" onclick="openImg('photo10.jpg')"><img src="photo10.jpg"><div class="title">Endless Love</div></div>
+
+</div>
+
+</div>
+
+<div id="viewer" onclick="closeViewer()">
+  <img id="fullImg">
+</div>
+
+<script>
+
+/* INTRO */
+setTimeout(()=>{
+  intro.style.display="none";
+  profiles.style.display="flex";
+},2000);
+
+function openMain(){
+  profiles.style.display="none";
+  main.style.display="block";
+  navbar.style.display="flex";
+  typeText();
+}
+
+/* PLAY BUTTON → SOUND + FULLSCREEN */
+function openVideo(){
+  const v = document.getElementById("mainVideo");
+
+  v.muted = false;
+  v.currentTime = 0;
+
+  v.play().then(() => {
+    if(v.requestFullscreen){
+      v.requestFullscreen();
+    } else if(v.webkitEnterFullscreen){
+      v.webkitEnterFullscreen();
+    }
+  }).catch(()=>{
+    alert("Tap Play again");
+  });
+}
+
+/* TEXT */
+let text="From strangers to forever… every moment with you is my favorite story.";
+let i=0;
+function typeText(){
+  if(i<text.length){
+    typedText.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText,40);
+  }
+}
+
+/* IMAGE VIEW */
+function openImg(src){
+  viewer.style.display="flex";
+  fullImg.src=src;
+}
+function closeViewer(){
+  viewer.style.display="none";
+}
+
+</script>
+
+</body>
+</html>
